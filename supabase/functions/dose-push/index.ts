@@ -31,7 +31,16 @@ Deno.serve(async (req) => {
   const { data: logs } = await sb.from("dose_log").select("med_id,sched,taken").in("household_id", homes).gte("sched", since);
   const who = (h: string) => (sets?.find((s) => s.household_id === h)?.data?.profile?.patient || "").trim();
 
-  const jobs: { key: string; h: string; title: string; body: string }[] = [];
+  const jobs: { key: string; h: string; title: string; body: string; url?: string; take?: string; actions?: any[]; eps?: string[] }[] = [];
+  // lembretes de bem-estar
+  for (const st of sets || []) {
+    const R = st.data?.wellRemind;
+    if (!R?.on) continue;
+    for (const t of R.times || []) {
+      const at = toMin(t);
+      if (min >= at && min < at + WINDOW) jobs.push({ key: `well|${st.household_id}|${date}|${t}`, h: st.household_id, title: "Como você está agora?", body: "Duas notas rápidas: cabeça e corpo.", url: "./?well=1", eps: R.endpoints || [] });
+    }
+  }
   for (const r of meds || []) {
     const m = r.data, s = m?.sched;
     if (!s || (m.until && m.until < date)) continue;
@@ -51,8 +60,10 @@ Deno.serve(async (req) => {
       const name = `${m.name}${m.strength ? " " + m.strength : ""}`, p = who(r.household_id);
       const n = s.doses && s.doses[t] != null ? +s.doses[t] : m.dose;
       const qty = `${n} ${unit({ ...m, dose: n })}`;
-      if (min >= at && min < at + WINDOW) jobs.push({ key: `${r.id}|${sched}|1`, h: r.household_id, title: `Hora do remédio${p ? " de " + p : ""}`, body: `${name}, ${qty} (${t})` });
-      else if (min >= at + NUDGE && min < at + NUDGE + WINDOW) jobs.push({ key: `${r.id}|${sched}|2`, h: r.household_id, title: "Ainda não marcou", body: `${name} das ${t}. Já tomou? Marque no app.` });
+      const link = `./?dose=${encodeURIComponent(r.id)}&s=${encodeURIComponent(sched)}`;
+      const extra = { url: link, take: link + "&auto=1", actions: [{ action: "take", title: "Tomei" }, { action: "later", title: "Depois" }] };
+      if (min >= at && min < at + WINDOW) jobs.push({ key: `${r.id}|${sched}|1`, h: r.household_id, title: `Hora do remédio${p ? " de " + p : ""}`, body: `${name}, ${qty} (${t}). Toque para marcar.`, ...extra });
+      else if (min >= at + NUDGE && min < at + NUDGE + WINDOW) jobs.push({ key: `${r.id}|${sched}|2`, h: r.household_id, title: "Ainda não marcou", body: `${name} das ${t}. Já tomou? Toque para marcar.`, ...extra });
     }
   }
 
@@ -60,8 +71,8 @@ Deno.serve(async (req) => {
   for (const j of jobs) {
     const { error } = await sb.from("push_sent").insert({ key: j.key });
     if (error) continue; // já foi mandado
-    for (const s of subs.filter((x) => x.household_id === j.h)) {
-      try { await webpush.sendNotification(s.sub, JSON.stringify({ title: j.title, body: j.body, tag: j.key.split("|").slice(0, 2).join("|"), url: "./" })); sent++; }
+    for (const s of subs.filter((x) => x.household_id === j.h && (!j.eps || !j.eps.length || j.eps.includes(x.endpoint)))) {
+      try { await webpush.sendNotification(s.sub, JSON.stringify({ title: j.title, body: j.body, tag: j.key.split("|").slice(0, 2).join("|"), url: j.url || "./", take: j.take || null, actions: j.actions || [] })); sent++; }
       catch (e: any) { if (e?.statusCode === 404 || e?.statusCode === 410) await sb.from("push_subs").delete().eq("endpoint", s.endpoint); }
     }
   }
