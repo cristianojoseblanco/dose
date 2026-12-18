@@ -882,6 +882,21 @@ body.cmode .app{max-width:860px!important;margin:0 auto!important;padding:0 18px
 .sxc b{display:block;font:700 15px "Bricolage Grotesque",sans-serif}.sxc span{color:var(--mut);font-size:12.5px}
 .whenchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 @media (min-width:1024px){.desk .sxr{grid-template-columns:300px minmax(0,420px) 30px}.desk .cond .cb{max-width:780px}}
+
+/* ícones 3D */
+.i3{display:inline-block;vertical-align:middle;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35));user-select:none;-webkit-user-drag:none}
+.mc-ic:has(.i3),.f-ic:has(.i3),.cond .ci:has(.i3){background:none!important;box-shadow:none!important}
+.mc-ic:has(.i3){width:44px;height:44px}
+.cond .ci:has(.i3){width:48px;height:48px}
+.mini .i .i3{margin:-4px 0 0 -4px}
+.wl .i3,.wlab .i3{margin:-6px 2px -6px -4px}
+.nav button .i3{width:28px;height:28px;margin:-2px 0 2px;opacity:.8;filter:saturate(.75) drop-shadow(0 3px 5px rgba(0,0,0,.4));transition:opacity .25s,filter .25s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.nav button.on .i3{opacity:1;filter:saturate(1.1) drop-shadow(0 0 10px color-mix(in srgb,var(--mint) 45%,transparent));transform:translateY(-2px) scale(1.12)}
+.snav button .i3{width:24px;height:24px;margin:-2px 0;flex:none;opacity:.85;filter:saturate(.8)}
+.snav button.on .i3,.snav button:hover .i3{opacity:1;filter:saturate(1.1)}
+.calb .i3{width:30px;height:30px}
+.f-big .f-ic .i3{width:52px;height:52px}
+@media (prefers-reduced-motion:reduce){.nav button .i3{transition:none}}
 </style>
 </head>
 <body>
@@ -889,11 +904,11 @@ body.cmode .app{max-width:860px!important;margin:0 auto!important;padding:0 18px
 <aside class="side" id="side" aria-label="Menu"></aside>
 <div class="app" id="app"></div>
 <nav class="nav" aria-label="Seções">
-  <button data-v="hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Hoje</button>
-  <button data-v="remedios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8.5" width="19" height="7" rx="3.5" transform="rotate(-35 12 12)"/><path d="M9.2 7.9l5.6 8.2"/></svg>Remédios</button>
+  <button data-v="hoje"><img class="i3" src="i3/hoje.webp" alt="" width="30" height="30" draggable="false">Hoje</button>
+  <button data-v="remedios"><img class="i3" src="i3/remedios.webp" alt="" width="30" height="30" draggable="false">Remédios</button>
   <button data-v="form" class="fab" aria-label="Formulário"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button>
-  <button data-v="modelos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Modelos</button>
-  <button data-v="consultas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Consultas</button>
+  <button data-v="modelos"><img class="i3" src="i3/modelos.webp" alt="" width="30" height="30" draggable="false">Modelos</button>
+  <button data-v="consultas"><img class="i3" src="i3/consultas.webp" alt="" width="30" height="30" draggable="false">Consultas</button>
 </nav>
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog"></div>
@@ -1201,7 +1216,7 @@ function urg(p){return p>=90?{lvl:'Agora',k:'var(--pink)'}:p>=70?{lvl:'Hoje',k:'
 /* ====================== TELAS ====================== */
 function header(){
   return `<div class="head"><div class="brand"><span class="pill"></span>Suporte<i class="sync ${SYNC}" title="${SYNC_TXT[SYNC]}"></i></div><div class="hdate">${(t=>t[0].toUpperCase()+t.slice(1))(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))}</div>
-    <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="calb" onclick="go('calendario')" aria-label="Calendário">📅</button><button class="sosb" onclick="go('urgencia')" aria-label="Urgência">SOS</button><button class="who" onclick="profileSheet()">${S.profile.patient?`<b>${esc(S.profile.patient)}</b>`:'Definir paciente'}${S.where.city?` em ${esc(S.where.city)}`:''}</button></div></div>`;
+    <div class="row" style="gap:8px;flex-wrap:nowrap"><button class="calb" onclick="go('calendario')" aria-label="Calendário">${ix("calendario",30)}</button><button class="sosb" onclick="go('urgencia')" aria-label="Urgência">SOS</button><button class="who" onclick="profileSheet()">${S.profile.patient?`<b>${esc(S.profile.patient)}</b>`:'Definir paciente'}${S.where.city?` em ${esc(S.where.city)}`:''}</button></div></div>`;
 }
 function noticesHTML(A){
   const cnt=k=>A.filter(a=>a.lvl===k).length;
@@ -2459,8 +2474,8 @@ function pushCard(){
 }
 
 /* ====================== NOVA VERSÃO ====================== */
-const APP_VER='21';
-const CHANGES={'21':['Registrar o bem-estar de um horário que já passou, com o clima daquela hora','Gráfico dos remédios mais tomados por dia e ranking','Página Condições e sintomas: Behçet (intestinal e fenótipos), Ehlers-Danlos/hipermobilidade, fibromialgia, TEA e TDAH, com fontes','Notas diárias de 0 a 10 para cada sintoma, com mapa de 3 semanas'],'20':['Linha do tempo do corpo: bem-estar, clima, doses, SOS, sinais vitais e mudanças num só gráfico','Detector de padrões com tamanho da amostra e teste estatístico','Modo consulta: tela clara para mostrar à médica, perguntas, anotações e gravação','Previsão de dia difícil (aprende a partir de 40 dias de registro)','Mudanças de tratamento passam a ser registradas sozinhas'],'19':['Versão para computador: menu lateral, telas em colunas e painéis laterais','Sinais vitais: pressão, batimentos, oxigenação e temperatura','Desfazer por 5 segundos depois de marcar algo','Lembretes de bem-estar nos horários escolhidos','Tocar na notificação do remédio abre direto a confirmação','SOS mais usados aparecem primeiro'],'18':['Mais vida em todas as telas: entradas animadas, calendário em onda, clima com ícone do tempo e números que sobem'],'17':['Clima pela localização atual do celular (toque na cidade para trocar)','Modelos com cards novos: mapa das interações, barras de gastos e linha do bem-estar animadas','Interações: toque num remédio do mapa para ver só os alertas dele'],'16':['Nova aba Modelos (no lugar de Retiradas): gastos e gastos futuros, interações entre remédios e monitoramento do bem-estar','Bem-estar com duas notas, cabeça e corpo, quantas vezes quiser por dia','Temperatura e umidade na tela Hoje, guardadas em cada registro'],'15':['Vários horários por dia, cada um com a sua quantidade (ex.: 1 de manhã e 2 à noite)'],'14':['Página da bula organizada: seções com ícones, efeitos por frequência, palavras de atenção destacadas e busca','Documento oficial sempre a um toque'],'13':['Anexar o PDF da bula em cada remédio: fica guardado para os dois'],'12':['Busca em todos os remédios, na aba Remédios','Foto de cada remédio (câmera ou galeria)','Bula: link para a bula oficial da Anvisa e opção de guardar o link'],'11':['Número da versão aparece no seu perfil','Importar a contagem da casa: atualiza pelo nome, mantém o histórico e zera o que não veio'],'10':['Importar a contagem da casa: atualiza pelo nome, mantém o histórico e zera o que não veio'],'9':['Importar a contagem da casa de uma vez, mantendo o histórico'],'8':['Login avisa na tela quando a senha está errada','Esqueceu a senha? Agora dá para criar uma nova pelo e-mail','Botão para mostrar a senha'],'7':['O app agora se chama Suporte'],'6':['Adiar a aplicação do adalimumabe quando o alto custo atrasa: avisos, calendário e lembretes seguem a nova data','Adiamentos entram no relatório da consulta'],'5':['Botão Tomar em todos os remédios: registra quanto tomou e tira do estoque','Previsão de quando acaba pelo tratamento e pelo consumo real','Doses que ficam sem marcar não saem mais do estoque sozinhas','Calendário: cada dia abre o que acontece (aplicação, retirada, consulta, exame, quando acaba)','Próximos 7 dias e SOS rápido na tela Hoje'],'4':['Consultas em três abas: Agendar, Agendadas e Exames','Especialidades com busca no Dr. Consulta, Doctoralia e Maps, e médico de confiança salvo','Uber direto em cada consulta agendada','Diário de sintomas e relatório em PDF para a consulta','Exames com resultado e aviso de repetir','Validade das receitas dos controlados','Mala de remédios para viagem','Cadastro lendo a caixa pela câmera','Lembretes no celular na hora da dose']};
+const APP_VER='22';
+const CHANGES={'22':['Ícones novos em 3D, modelados no Blender, no menu, nos modelos, nas condições e no formulário'],'21':['Registrar o bem-estar de um horário que já passou, com o clima daquela hora','Gráfico dos remédios mais tomados por dia e ranking','Página Condições e sintomas: Behçet (intestinal e fenótipos), Ehlers-Danlos/hipermobilidade, fibromialgia, TEA e TDAH, com fontes','Notas diárias de 0 a 10 para cada sintoma, com mapa de 3 semanas'],'20':['Linha do tempo do corpo: bem-estar, clima, doses, SOS, sinais vitais e mudanças num só gráfico','Detector de padrões com tamanho da amostra e teste estatístico','Modo consulta: tela clara para mostrar à médica, perguntas, anotações e gravação','Previsão de dia difícil (aprende a partir de 40 dias de registro)','Mudanças de tratamento passam a ser registradas sozinhas'],'19':['Versão para computador: menu lateral, telas em colunas e painéis laterais','Sinais vitais: pressão, batimentos, oxigenação e temperatura','Desfazer por 5 segundos depois de marcar algo','Lembretes de bem-estar nos horários escolhidos','Tocar na notificação do remédio abre direto a confirmação','SOS mais usados aparecem primeiro'],'18':['Mais vida em todas as telas: entradas animadas, calendário em onda, clima com ícone do tempo e números que sobem'],'17':['Clima pela localização atual do celular (toque na cidade para trocar)','Modelos com cards novos: mapa das interações, barras de gastos e linha do bem-estar animadas','Interações: toque num remédio do mapa para ver só os alertas dele'],'16':['Nova aba Modelos (no lugar de Retiradas): gastos e gastos futuros, interações entre remédios e monitoramento do bem-estar','Bem-estar com duas notas, cabeça e corpo, quantas vezes quiser por dia','Temperatura e umidade na tela Hoje, guardadas em cada registro'],'15':['Vários horários por dia, cada um com a sua quantidade (ex.: 1 de manhã e 2 à noite)'],'14':['Página da bula organizada: seções com ícones, efeitos por frequência, palavras de atenção destacadas e busca','Documento oficial sempre a um toque'],'13':['Anexar o PDF da bula em cada remédio: fica guardado para os dois'],'12':['Busca em todos os remédios, na aba Remédios','Foto de cada remédio (câmera ou galeria)','Bula: link para a bula oficial da Anvisa e opção de guardar o link'],'11':['Número da versão aparece no seu perfil','Importar a contagem da casa: atualiza pelo nome, mantém o histórico e zera o que não veio'],'10':['Importar a contagem da casa: atualiza pelo nome, mantém o histórico e zera o que não veio'],'9':['Importar a contagem da casa de uma vez, mantendo o histórico'],'8':['Login avisa na tela quando a senha está errada','Esqueceu a senha? Agora dá para criar uma nova pelo e-mail','Botão para mostrar a senha'],'7':['O app agora se chama Suporte'],'6':['Adiar a aplicação do adalimumabe quando o alto custo atrasa: avisos, calendário e lembretes seguem a nova data','Adiamentos entram no relatório da consulta'],'5':['Botão Tomar em todos os remédios: registra quanto tomou e tira do estoque','Previsão de quando acaba pelo tratamento e pelo consumo real','Doses que ficam sem marcar não saem mais do estoque sozinhas','Calendário: cada dia abre o que acontece (aplicação, retirada, consulta, exame, quando acaba)','Próximos 7 dias e SOS rápido na tela Hoje'],'4':['Consultas em três abas: Agendar, Agendadas e Exames','Especialidades com busca no Dr. Consulta, Doctoralia e Maps, e médico de confiança salvo','Uber direto em cada consulta agendada','Diário de sintomas e relatório em PDF para a consulta','Exames com resultado e aviso de repetir','Validade das receitas dos controlados','Mala de remédios para viagem','Cadastro lendo a caixa pela câmera','Lembretes no celular na hora da dose']};
 function showUpd(){let b=document.getElementById('upd');if(!b){b=document.createElement('div');b.id='upd';b.className='upd';b.innerHTML='<span>✨ Nova versão do Suporte pronta</span><button class="btn sm fill" onclick="location.reload()">Atualizar</button>';document.body.appendChild(b)}requestAnimationFrame(()=>b.classList.add('on'))}
 function whatsNew(){
   let v=null;try{v=localStorage.getItem('dose_ver');localStorage.setItem('dose_ver',APP_VER)}catch(e){}
@@ -2784,7 +2799,7 @@ const WK=['var(--pink)','#ff8a5c','var(--amber)','var(--cyan)','var(--mint)'];
 const wells=()=>S.appts.filter(a=>a.rec==='well').sort((a,b)=>b.at.localeCompare(a.at));
 UI.wb=UI.wb||{psi:null,fis:null};
 function wellScale(k,lbl,ic){
-  return `<div class="wl"><span>${ic} ${lbl}</span><div class="mood sm">${WELL.map(([e,l],i)=>`<button class="${UI.wb[k]===i+1?'on':''}" style="--k:${WK[i]}" aria-label="${lbl}: ${l}" onclick="UI.wb.${k}=${i+1};drawWell()">${e}</button>`).join('')}</div></div>`;
+  return `<div class="wl"><span>${ix(ic,28)} ${lbl}</span><div class="mood sm">${WELL.map(([e,l],i)=>`<button class="${UI.wb[k]===i+1?'on':''}" style="--k:${WK[i]}" aria-label="${lbl}: ${l}" onclick="UI.wb.${k}=${i+1};drawWell()">${e}</button>`).join('')}</div></div>`;
 }
 function wellCardInner(){
   const T=iso(today()),L=wells().filter(w=>w.at.slice(0,10)===T),ok=UI.wb.psi&&UI.wb.fis;
@@ -2810,7 +2825,7 @@ function wellSheet(id){
   wd=e?JSON.parse(JSON.stringify(e)):{id:null,at:isoT(new Date()),psi:UI.wb.psi,fis:UI.wb.fis,sx:[],note:''};drawWellSheet();
 }
 function drawWellSheet(){
-  const e=wd,sc=(k,lbl,ic)=>`<div class="fld"><label>${ic} ${lbl}</label><div class="mood">${WELL.map(([em,l],i)=>`<button class="${e[k]===i+1?'on':''}" style="--k:${WK[i]}" onclick="wd.${k}=${i+1};drawWellSheet()">${em}<small>${l}</small></button>`).join('')}</div></div>`;
+  const e=wd,sc=(k,lbl,ic)=>`<div class="fld"><label class="wlab">${ix(ic,28)} ${lbl}</label><div class="mood">${WELL.map(([em,l],i)=>`<button class="${e[k]===i+1?'on':''}" style="--k:${WK[i]}" onclick="wd.${k}=${i+1};drawWellSheet()">${em}<small>${l}</small></button>`).join('')}</div></div>`;
   openSheet(`<h2>${e.id?'Registro de bem-estar':'Como está agora'}</h2><div class="hint">Duas notas separadas: como está a cabeça e como está o corpo. Clima e horário entram sozinhos para o monitoramento.</div>
     ${sc('psi','Cabeça (emocional)','🧠')}${sc('fis','Corpo (físico)','💪')}
     <div class="fld"><label>Sintomas</label><div class="tags">${SYMPT.concat(e.sx.filter(s=>!SYMPT.includes(s))).map(s=>`<button class="${e.sx.includes(s)?'on':''}" onclick="wd.sx.includes('${s}')?wd.sx=wd.sx.filter(x=>x!=='${s}'):wd.sx.push('${s}');drawWellSheet()">${esc(s)}</button>`).join('')}</div>
@@ -2871,7 +2886,7 @@ function vModelos(){
   const graves=it.cards.filter(c=>c.lvl==='grave').length;
   const card=(k,c,ic,t,big,sub,viz,i)=>`<button class="mc ${first?'enter':''}" style="--k:${c};--i:${i}" onclick="UI.model='${k}';render()">
       <span class="mc-glow"></span>
-      <span class="mc-top"><span class="mc-ic">${ic}</span><span class="mc-t">${t}</span><span class="mc-go">›</span></span>
+      <span class="mc-top"><span class="mc-ic">${ix(ic,50)}</span><span class="mc-t">${t}</span><span class="mc-go">›</span></span>
       <span class="mc-mid"><span class="mc-num">${big}</span><span class="mc-sub">${sub}</span></span>
       <span class="mc-viz">${viz}</span></button>`;
   return `${header()}
@@ -2884,15 +2899,15 @@ function vModelos(){
     <div class="mlist">
       ${card('gastos','var(--amber)','💸','Gastos e gastos futuros',g.month?`<span data-count="${g.month.toFixed(2)}" data-fmt="brl">${brl(g.month)}</span><small>/mês</small>`:'—',g.month?`${brl(g.next60)} previstos nos próximos 60 dias${g.missing.length?` · ${g.missing.length} sem preço`:''}`:'Preencha os preços para calcular',spark,0)}
       ${card('interacoes',graves?'var(--pink)':'var(--lav)','⚗️','Interações entre remédios',`<span data-count="${it.cards.length}">${it.cards.length}</span><small> ${it.cards.length===1?'alerta':'alertas'}</small>`,`${graves?`<b class="pill-g">${graves} ${graves>1?'graves':'grave'}</b> `:''}entre ${it.used.length} remédios em uso`,mol,1)}
-      ${card('bemestar','var(--mint)','📈','Monitoramento do bem-estar',l7.length?`🧠 <span data-count="${avg(l7,'psi').toFixed(1)}" data-fmt="1">${fmtU(avg(l7,'psi').toFixed(1))}</span> <span class="sep">·</span> 💪 <span data-count="${avg(l7,'fis').toFixed(1)}" data-fmt="1">${fmtU(avg(l7,'fis').toFixed(1))}</span>`:'—',l7.length?`média dos últimos 7 dias · ${plural(l7.length,'registro')}`:'Registre na tela Hoje',wave,2)}
+      ${card('bemestar','var(--mint)','📈','Monitoramento do bem-estar',l7.length?`${ix('cabeca',30)} <span data-count="${avg(l7,'psi').toFixed(1)}" data-fmt="1">${fmtU(avg(l7,'psi').toFixed(1))}</span> <span class="sep">·</span> ${ix('corpo',30)} <span data-count="${avg(l7,'fis').toFixed(1)}" data-fmt="1">${fmtU(avg(l7,'fis').toFixed(1))}</span>`:'—',l7.length?`média dos últimos 7 dias · ${plural(l7.length,'registro')}`:'Registre na tela Hoje',wave,2)}
       ${(()=>{const S0=vSeries('pa',30).concat([]),pts=vitals().slice(0,12).reverse(),lv=lastVital('pa')||vitals()[0];
         const sp=`<svg viewBox="0 0 180 64" class="mviz" aria-hidden="true">${(()=>{const Q=vSeries('pa',30);if(Q.length<2)return '<path d="M0 32 H40 l8 -18 l10 36 l8 -26 l6 8 H180" fill="none" stroke="#ff4d8d" stroke-width="2.2" class="draw" pathLength="1"/>';const lo=Math.min(...Q.map(v=>v.pad))-5,hi=Math.max(...Q.map(v=>v.pas))+5,y=v=>60-(v-lo)/(hi-lo)*56,x=i=>i*180/(Q.length-1);return `<path class="draw" pathLength="1" d="${Q.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v.pas).toFixed(1)).join('')}" fill="none" stroke="#ff4d8d" stroke-width="2.2"/><path class="draw" pathLength="1" style="--i:3" d="${Q.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v.pad).toFixed(1)).join('')}" fill="none" stroke="#45d2ff" stroke-width="2"/>`})()}</svg>`;
         const big=lv?(lv.pas!=null?`${lv.pas}/${lv.pad}<small> mmHg</small>`:lv.spo2!=null?`${lv.spo2}<small>% O₂</small>`:lv.temp!=null?`${fmtU(lv.temp)}<small> °C</small>`:`${lv.fc}<small> bpm</small>`):'—';
-        return `<button class="mc ${!UI.mSeen2?'enter':''}" style="--k:var(--pink);--i:3" onclick="UI.model='vitais';render()"><span class="mc-glow"></span><span class="mc-top"><span class="mc-ic">🩺</span><span class="mc-t">Sinais vitais</span><span class="mc-go">›</span></span><span class="mc-mid"><span class="mc-num">${big}</span><span class="mc-sub">${lv?`última medição ${relShort(lv.at)} · ${vitals().length} no total`:'Pressão, oxigenação, temperatura e batimentos'}</span></span><span class="mc-viz">${sp}</span></button>`})()}
+        return `<button class="mc ${!UI.mSeen2?'enter':''}" style="--k:var(--pink);--i:3" onclick="UI.model='vitais';render()"><span class="mc-glow"></span><span class="mc-top"><span class="mc-ic">${ix("vitais",50)}</span><span class="mc-t">Sinais vitais</span><span class="mc-go">›</span></span><span class="mc-mid"><span class="mc-num">${big}</span><span class="mc-sub">${lv?`última medição ${relShort(lv.at)} · ${vitals().length} no total`:'Pressão, oxigenação, temperatura e batimentos'}</span></span><span class="mc-viz">${sp}</span></button>`})()}
     </div>
     <div class="sec"><h3>Análises do corpo</h3><small>cruzam tudo o que vocês registram</small></div>
-    ${(()=>{const nd=dayTable(120).filter(r=>r.psi!=null).length,pf=nd>=10?findPatterns():[],cm=crisisModel(),mi=(k,c,ic,t,sub,i)=>`<button class="mini ${first?'enter':''}" style="--k:${c};--i:${i}" onclick="UI.model='${k}';render()"><span class="i">${ic}</span><b>${t}</b><small>${sub}</small></button>`;
-      return `<div class="mlist2">${mi('timeline','var(--lav)','🧬','Linha do tempo do corpo',`${plural(changes().length,'mudança anotada','mudanças anotadas')} · tudo num gráfico`,0)}${mi('padroes','var(--cyan)','🔍','Detector de padrões',nd<10?`${nd} dias de registro: precisa de uns 15`:`${pf.length} ${pf.length===1?'achado':'achados'}, ${pf.filter(x=>strength(x)[0]==='padrão forte').length} fortes`,1)}${mi('previsao','var(--amber)','🔮','Previsão de dia difícil',cm.ready?'modelo pronto':`aprendendo: ${cm.n} de ${MIN_DAYS} dias`,2)}${(()=>{const u=medUse(14);return mi('remedios','var(--cyan)','📊','Remédios mais tomados',u.rank.length?`${esc(shortName(u.rank[0].m))} lidera em 14 dias`:'barras por dia e ranking',3)})()}<button class="mini ${first?'enter':''}" style="--k:var(--pink);--i:4" onclick="go('condicoes')"><span class="i">🩺</span><b>Condições e sintomas</b><small>Behçet, SEDh, fibromialgia, TEA e TDAH · notas diárias</small></button></div>`})()}
+    ${(()=>{const nd=dayTable(120).filter(r=>r.psi!=null).length,pf=nd>=10?findPatterns():[],cm=crisisModel(),mi=(k,c,ic,t,sub,i)=>`<button class="mini ${first?'enter':''}" style="--k:${c};--i:${i}" onclick="UI.model='${k}';render()"><span class="i">${ix(ic,42)}</span><b>${t}</b><small>${sub}</small></button>`;
+      return `<div class="mlist2">${mi('timeline','var(--lav)','🧬','Linha do tempo do corpo',`${plural(changes().length,'mudança anotada','mudanças anotadas')} · tudo num gráfico`,0)}${mi('padroes','var(--cyan)','🔍','Detector de padrões',nd<10?`${nd} dias de registro: precisa de uns 15`:`${pf.length} ${pf.length===1?'achado':'achados'}, ${pf.filter(x=>strength(x)[0]==='padrão forte').length} fortes`,1)}${mi('previsao','var(--amber)','🔮','Previsão de dia difícil',cm.ready?'modelo pronto':`aprendendo: ${cm.n} de ${MIN_DAYS} dias`,2)}${(()=>{const u=medUse(14);return mi('remedios','var(--cyan)','📊','Remédios mais tomados',u.rank.length?`${esc(shortName(u.rank[0].m))} lidera em 14 dias`:'barras por dia e ranking',3)})()}<button class="mini ${first?'enter':''}" style="--k:var(--pink);--i:4" onclick="go('condicoes')"><span class="i">${ix('condicoes',42)}</span><b>Condições e sintomas</b><small>Behçet, SEDh, fibromialgia, TEA e TDAH · notas diárias</small></button></div>`})()}
     <button class="btn block quiet" style="margin-top:18px" onclick="go('retiradas')">Retiradas no SUS</button>`;
 }
 /* rede de interações: remédios em círculo, ligações coloridas pela gravidade */
@@ -3210,7 +3225,7 @@ function sideHTML(){
   const v=UI.view==='bula'?'remedios':UI.view==='retiradas'?'modelos':UI.view;
   return `<div class="sbrand"><span class="pill"></span>Suporte<i class="sync ${SYNC}" title="${SYNC_TXT[SYNC]}"></i></div>
     <button class="sadd" onclick="go('form')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Adicionar</button>
-    <nav class="snav">${SIDE.map(([k,l,p])=>`<button class="${v===k?'on':''} ${k==='urgencia'?'sos':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>${l}${k==='hoje'&&notices().filter(a=>a.lvl==='Agora').length?`<b>${notices().filter(a=>a.lvl==='Agora').length}</b>`:''}</button>`).join('')}</nav>
+    <nav class="snav">${SIDE.map(([k,l,p])=>`<button class="${v===k?'on':''} ${k==='urgencia'?'sos':''}" onclick="go('${k}')">${I3N.has(k)?ix(k,26):`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`}${l}${k==='hoje'&&notices().filter(a=>a.lvl==='Agora').length?`<b>${notices().filter(a=>a.lvl==='Agora').length}</b>`:''}</button>`).join('')}</nav>
     <div class="sfoot"><button onclick="profileSheet()"><span class="av">${esc((S.profile.patient||'?')[0].toUpperCase())}</span><span><b>${esc(S.profile.patient||'Definir paciente')}</b><small>${HH?esc(HH.name||'Casa'):''} · versão ${APP_VER}</small></span></button></div>`;
 }
 function deskCols(){
@@ -3519,7 +3534,7 @@ const CONDS=[
    src:[['ICBD 2014 (tabela)','https://pmc.ncbi.nlm.nih.gov/articles/PMC5405975/table/table2-2049463717701393'],['Fenótipos do Behçet (Front. Immunol. 2019)','https://pmc.ncbi.nlm.nih.gov/articles/PMC6915087'],['Behçet intestinal (Yonsei Med J)','https://pmc.ncbi.nlm.nih.gov/articles/PMC4696957'],['Clusters na China (Clin Rheumatol 2024)','https://link.springer.com/article/10.1007/s10067-024-06995-4']]}
  ]},
  {g:'Tecido conjuntivo e hipermobilidade',c:'var(--lav)',items:[
-  {k:'heds',n:'Ehlers-Danlos hipermóvel (SEDh) e espectro de hipermobilidade (HSD)',ic:'🧬',sx:['artic','instab','tontura','difusa','fadiga','intest','sono'],
+  {k:'heds',n:'Ehlers-Danlos hipermóvel (SEDh) e espectro de hipermobilidade (HSD)',ic:'heds',sx:['artic','instab','tontura','difusa','fadiga','intest','sono'],
    what:'Grupo de condições do tecido conjuntivo com articulações que vão além do normal, pele mais macia e elástica, dor e instabilidade. A forma hipermóvel é a mais comum e a única ainda sem gene identificado. Quem tem sintomas de hipermobilidade mas não fecha todos os critérios recebe o nome de transtorno do espectro da hipermobilidade (HSD).',
    crit:['Classificação internacional de 2017: o diagnóstico de SEDh exige os 3 critérios ao mesmo tempo.','1) Hipermobilidade generalizada pela escala de Beighton: 5 ou mais pontos entre a puberdade e os 50 anos; 4 ou mais acima dos 50.','2) Pelo menos 2 de: sinais de tecido conjuntivo pelo corpo (pele macia, estrias sem motivo, pápulas no calcanhar, hérnias, entre outros); parente de primeiro grau com SEDh; dor em 2 ou mais membros todos os dias por 3 meses, dor espalhada por 3 meses, ou luxações e instabilidade sem trauma.','3) Exclusões: sem fragilidade de pele incomum e sem outra doença que explique melhor. Em quem tem uma doença autoimune ou inflamatória adquirida, a dor crônica e a instabilidade não podem ser usadas como critério.'],
    sub:[['O que costuma vir junto','Cansaço crônico, intestino funcional, disautonomia (como a síndrome taquicárdica postural, POTS), distúrbios do sono, enxaqueca, neuropatias e sintomas de ativação de mastócitos.'],['Ligação com neurodivergência','Hipermobilidade aparece mais em adultos com TEA e TDAH, e nesses grupos se associa a mais disautonomia e dor.']],
@@ -3557,7 +3572,7 @@ function vCondicoes(){
   if(!sxd||sxd.date!==T)sxd=e?JSON.parse(JSON.stringify(e)):{id:'sd-'+T,rec:'sxday',date:T,v:{}};
   const done=Object.keys(sxd.v).length,allK=[...new Set(CONDS.flatMap(g=>g.items.flatMap(i=>i.sx)))];
   const card=(c,col)=>`<div class="cond ${UI.cond===c.k?'open':''}" style="--k:${col}">
-    <button class="ch" onclick="UI.cond=UI.cond==='${c.k}'?null:'${c.k}';render()"><span class="ci">${c.ic}</span><span><b>${c.n}</b><small>${c.sx.length} sintomas para acompanhar</small></span><span class="cg">${UI.cond===c.k?'–':'+'}</span></button>
+    <button class="ch" onclick="UI.cond=UI.cond==='${c.k}'?null:'${c.k}';render()"><span class="ci">${ix(c.ic,48)}</span><span><b>${c.n}</b><small>${c.sx.length} sintomas para acompanhar</small></span><span class="cg">${UI.cond===c.k?'–':'+'}</span></button>
     ${UI.cond===c.k?`<div class="cb">
       <p>${esc(c.what)}</p>
       <h4>Como é diagnosticado</h4><ul>${c.crit.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
@@ -3580,7 +3595,7 @@ function vCondicoes(){
 function sxRows(keys){
   const groups=CONDS.flatMap(g=>g.items.map(i=>[i,g.c])),seen=new Set();
   return groups.map(([c,col])=>{const ks=c.sx.filter(k=>!seen.has(k));ks.forEach(k=>seen.add(k));if(!ks.length)return'';
-    return `<div class="sxg"><small style="color:${col}">${c.ic} ${esc(c.n.split(' (')[0])}</small>${ks.map(k=>{const v=sxd.v[k];return `<div class="sxr"><span>${SXK[k][1]} ${SXK[k][0]}</span><input type="range" min="0" max="10" step="1" value="${v==null?0:v}" class="${v==null?'unset':''}" style="--p:${(v||0)*10}%;--k:${v==null?'var(--dim)':v>=7?'var(--pink)':v>=4?'var(--amber)':'var(--mint)'}" oninput="sxSet('${k}',this)" aria-label="${SXK[k][0]}"><b id="sv_${k}">${v==null?'–':v}</b></div>`}).join('')}</div>`}).join('');
+    return `<div class="sxg"><small style="color:${col}">${ix(c.ic,22)} ${esc(c.n.split(' (')[0])}</small>${ks.map(k=>{const v=sxd.v[k];return `<div class="sxr"><span>${SXK[k][1]} ${SXK[k][0]}</span><input type="range" min="0" max="10" step="1" value="${v==null?0:v}" class="${v==null?'unset':''}" style="--p:${(v||0)*10}%;--k:${v==null?'var(--dim)':v>=7?'var(--pink)':v>=4?'var(--amber)':'var(--mint)'}" oninput="sxSet('${k}',this)" aria-label="${SXK[k][0]}"><b id="sv_${k}">${v==null?'–':v}</b></div>`}).join('')}</div>`}).join('');
 }
 function sxSet(k,el){const v=+el.value;sxd.v[k]=v;el.classList.remove('unset');el.style.setProperty('--p',v*10+'%');el.style.setProperty('--k',v>=7?'var(--pink)':v>=4?'var(--amber)':'var(--mint)');const b=document.getElementById('sv_'+k);if(b)b.textContent=v}
 function sxSave(){
@@ -3602,6 +3617,10 @@ function sxCard(){
     <button class="sxc" onclick="go('condicoes')">${n?`<b>${n} sintomas avaliados</b><span>${hi.length?`Fortes hoje: ${hi.map(([k])=>SXK[k][0].split(' (')[0].toLowerCase()).join(', ')}`:'Nenhum sintoma forte hoje'}</span>`:'<b>Dar nota aos sintomas de hoje</b><span>Barras de 0 a 10 para cada sintoma das condições dela</span>'}</button>`;
 }
 
+/* ====================== ÍCONES 3D (renderizados no Blender, ver tools/icons) ====================== */
+const I3N=new Set(["adicionar", "behcet", "bem", "cabeca", "caixa", "calendario", "condicoes", "consultas", "corpo", "fibro", "gastos", "heds", "historico", "hoje", "interacoes", "modelos", "padroes", "pele", "previsao", "rank", "remedios", "sintomas", "sos", "tdah", "tea", "timeline", "urgencia", "vitais"]);
+const I3={'💊':'remedios','🩺':'consultas','📅':'calendario','🗓️':'calendario','💸':'gastos','⚗️':'interacoes','📈':'bem','🧠':'cabeca','💪':'corpo','🧬':'timeline','🔍':'padroes','🔮':'previsao','📊':'rank','🔥':'behcet','🌡️':'fibro','🧩':'tea','⚡':'tdah','🆘':'caixa','🧴':'pele','🚨':'urgencia','📞':'sos'};
+function ix(e,px=24,cls=''){const k=I3N.has(e)?e:I3[e];return k?`<img class="i3 ${cls}" src="i3/${k}.webp" alt="" width="${px}" height="${px}" decoding="async" draggable="false">`:e}
 /* ====================== RENDER ====================== */
 const REDUCED=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CARDS=['.now','.foil','.notes','.list','.med','.pick'];
@@ -4185,14 +4204,14 @@ function vForm(){
   if(f.view==='review'){
     return `${header()}<h1 style="font-size:28px">Confirme antes de salvar</h1><p class="lede">Confira o que vai entrar no app. Toque em Editar para corrigir.</p>
       <div style="height:14px"></div>
-      ${f.cart.length?f.cart.map((it,i)=>{const T=FORM_TYPES[it.type];return `<div class="f-item" style="--k:${T.k}"><span class="f-ic">${T.ic}</span><div><b>${T.t}${it.medId?' (atualização)':''}</b><p>${esc(fSummary(it))}</p>
+      ${f.cart.length?f.cart.map((it,i)=>{const T=FORM_TYPES[it.type];return `<div class="f-item" style="--k:${T.k}"><span class="f-ic">${ix(T.ic,52)}</span><div><b>${T.t}${it.medId?' (atualização)':''}</b><p>${esc(fSummary(it))}</p>
         <div class="row" style="margin-top:8px;gap:6px"><button class="btn sm" style="--k:${T.k}" onclick="F().cur={type:'${it.type}',data:JSON.parse(JSON.stringify(F().cart[${i}].data)),i:0,edit:${i},medId:${it.medId?`'${it.medId}'`:'null'}};F().view='step';render()">Editar</button><button class="btn sm quiet" onclick="F().cart.splice(${i},1);render()">Remover</button></div></div></div>`}).join('')
         :'<div class="empty">Nada para salvar.</div>'}
       ${f.cart.length?`<button class="btn fill block" style="margin-top:16px" onclick="fSaveAll()">Salvar tudo no app</button>`:''}
       <button class="btn block quiet" style="margin-top:8px" onclick="F().view='start';render()">Adicionar mais</button>`;
   }
   return `${header()}<h1 style="font-size:30px">O que você quer adicionar?</h1><p class="lede">Uma pergunta por vez. No fim você confere tudo antes de salvar.</p>
-    <div class="f-start">${Object.entries(FORM_TYPES).map(([k,T],i)=>`<button class="f-big" style="--k:${T.k};--i:${i}" onclick="fStart('${k}')"><span class="f-ic">${T.ic}</span><b>${T.t}</b><small>${T.sub}</small></button>`).join('')}</div>
+    <div class="f-start">${Object.entries(FORM_TYPES).map(([k,T],i)=>`<button class="f-big" style="--k:${T.k};--i:${i}" onclick="fStart('${k}')"><span class="f-ic">${ix(T.ic,52)}</span><b>${T.t}</b><small>${T.sub}</small></button>`).join('')}</div>
     ${f.cart.length?`<button class="btn fill block" style="--k:var(--cyan);margin-top:16px" onclick="F().view='review';render()">Revisar e salvar (${f.cart.length})</button>`:''}
     <p class="help" style="margin-top:16px">Para mudar algo que já existe, abra o remédio em Remédios e toque em "Editar passo a passo".</p>`;
 }
